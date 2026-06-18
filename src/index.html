@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive 3D cyberpunk coffee cart and retro arcade portfolio — built with vanilla Three.js, GSAP, and custom GLSL shaders.">
+  <meta property="og:title" content="Neon Coffee Co. | 3D Dev Portfolio">
+  <meta property="og:description" content="Step inside a cyberpunk coffee cart at night. Explore portfolio sections as interactive 3D objects.">
+  <title>Neon Coffee Co. | 3D Dev Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- WebGL Canvas -->
+  <canvas class="webgl" id="webgl-canvas"></canvas>
+
+  <!-- Global CRT corner HUD brackets -->
+  <div class="hud-corner hud-corner--tl" aria-hidden="true"></div>
+  <div class="hud-corner hud-corner--tr" aria-hidden="true"></div>
+  <div class="hud-corner hud-corner--bl" aria-hidden="true"></div>
+  <div class="hud-corner hud-corner--br" aria-hidden="true"></div>
+
+  <!-- ── Loading Screen Overlay ── -->
+  <div id="loader-overlay" class="loader-overlay">
+    <div class="loader-scanline" aria-hidden="true"></div>
+    <div class="loader-container">
+
+      <div class="loader-logo-row">
+        <span class="loader-icon" aria-hidden="true">☕</span>
+        <h1 class="loader-title" id="loader-title">NEON COFFEE CO.</h1>
+        <span class="loader-icon" aria-hidden="true">🕹</span>
+      </div>
+
+      <p class="loader-subtitle" id="loader-subtitle">SYSTEM STATUS: INITIALIZING CORE ENGINE...</p>
+
+      <!-- Progress -->
+      <div class="loader-progress-bar-container" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="loader-progress-bar" id="loader-progress-bar"></div>
+      </div>
+
+      <div class="loader-stats">
+        <span class="loader-log" id="loader-log">Booting firmware...</span>
+        <span class="loader-percentage" id="loader-percentage">00%</span>
+      </div>
+
+      <button class="btn-start" id="btn-start" disabled aria-label="Enter the 3D experience">
+        INITIALIZE
+      </button>
+    </div>
+  </div>
+
+  <!-- ── HUD Overlay (visible after START) ── -->
+  <div id="hud-overlay" class="hud-overlay" aria-label="Navigation HUD">
+
+    <!-- Top row: back + audio -->
+    <div class="hud-top-bar">
+      <button class="btn-back" id="btn-back" aria-label="Return to main view">
+        <span class="btn-back-arrow" aria-hidden="true">&#8592;</span>
+        RETURN
+      </button>
+      <div class="hud-audio-control">
+        <button id="btn-audio-toggle" class="btn-audio-toggle" aria-label="Toggle ambient audio">
+          <span class="audio-icon" id="audio-icon" aria-hidden="true">🔊</span> AUDIO ON
+        </button>
+      </div>
+    </div>
+
+    <!-- Centre hint text -->
+    <p class="hud-hint" id="hud-hint" aria-live="polite">
+      CLICK OBJECTS TO EXPLORE · DRAG TO ORBIT · SCROLL TO ZOOM
+    </p>
+
+    <!-- Bottom navigation pill -->
+    <div class="hud-bottom">
+      <nav class="hud-menu" id="hud-menu" aria-label="Portfolio sections">
+        <button class="hud-menu-btn" id="nav-about"    data-section="about"    aria-label="Go to About section">ABOUT</button>
+        <button class="hud-menu-btn" id="nav-projects" data-section="projects" aria-label="Go to Projects section">PROJECTS</button>
+        <button class="hud-menu-btn" id="nav-resume"   data-section="resume"   aria-label="Go to Resume section">RESUME</button>
+        <button class="hud-menu-btn" id="nav-contact"  data-section="contact"  aria-label="Go to Contact section">CONTACT</button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Section label that appears when zoomed into a section -->
+  <div class="hud-section-label" id="hud-section-label" aria-live="polite"></div>
+
+</body>
+</html>
